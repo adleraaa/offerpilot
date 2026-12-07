@@ -268,7 +268,8 @@ def test_demo_cli_needs_no_config_profile_or_key(tmp_path, monkeypatch):
     monkeypatch.setattr("offerpilot.demo.run_demo",
                         lambda **kw: calls.append(kw) or "x.db")
     cli.main(["demo"])
-    assert calls == [{"host": "127.0.0.1", "port": 8000}]
+    assert calls == [{"host": "127.0.0.1", "port": 8000,
+                      "pipeline_version": "v1"}]
     # Intercepted before setup: no config read, no database created.
     assert not (tmp_path / "data").exists()
 
@@ -288,3 +289,58 @@ def test_the_panel_serves_the_demo_database(tmp_path):
     assert item["eligibility_unresolved"] is True     # drives the banner
     assert item["brief"]["why_it_fits"]
     assert client.get("/api/blind/next").status_code == 200
+
+
+# --- the v1 / v2 comparison demo -------------------------------------------
+
+def test_v2_fixtures_are_marked_synthetic():
+    for raw in json.loads((DEMO_DIR / "v2_jobs.json").read_text("utf-8")):
+        assert raw["description_text"].startswith("SYNTHETIC DEMO POSTING.")
+        assert "example.invalid" in raw["url"]
+
+
+def test_compare_demo_shows_where_v1_and_v2_part_ways():
+    from offerpilot.demo import compare_demo
+
+    lines = []
+    table = compare_demo(out=lines.append)
+    # Unchanged by v2: the two hard prefilter drops and the two review items.
+    for ext in ("demo-1", "demo-2", "demo-4", "demo-5"):
+        assert table[ext]["v1"] == table[ext]["v2"]
+    # A graduation-year mismatch: v1 drops it unseen, v2 queues it with a warning.
+    assert table["demo-6"] == {"v1": "filtered_out", "v2": "pending_review"}
+    # A real location conflict is still removed, but on a checked quote.
+    assert table["demo-7"] == {"v1": "filtered_out", "v2": "eligibility_failed"}
+    # A fail whose quote is not in the posting: v1 believes it, v2 parks it.
+    assert table["demo-8"] == {"v1": "eligibility_failed",
+                               "v2": "permanent_error"}
+    text = "\n".join(lines)
+    assert "shown with a warning: graduation_window" in text
+    assert "the quoted sentence is not in the posting" in text
+
+
+def test_v2_demo_item_carries_its_warning_to_the_panel(tmp_path):
+    from fastapi.testclient import TestClient
+    from offerpilot.panel.app import create_app
+
+    path = str(tmp_path / "demo.db")
+    _, prof = seed_demo_db(path, pipeline_version="v2")
+    client = TestClient(create_app(path, prof))
+    queue = client.get("/api/queue").json()["items"]
+    assert "Machine Learning Intern" in [q["title"] for q in queue]
+    conn = db.connect(path)
+    vid = conn.execute(
+        "SELECT jv.id FROM job_versions jv JOIN jobs j ON j.id = jv.job_id "
+        "WHERE j.external_id='demo-6'").fetchone()[0]
+    assert [w["rule"] for w in db.get_soft_warnings(conn, vid)] == [
+        "graduation_window"]
+    conn.close()
+
+
+def test_demo_cli_compare_prints_and_does_not_serve(monkeypatch, capsys):
+    monkeypatch.setattr("offerpilot.demo.run_demo",
+                        lambda **kw: pytest.fail("--compare must not serve"))
+    cli.main(["demo", "--compare"])
+    out = capsys.readouterr().out
+    assert "v1: 2 of 8 postings reach the review queue" in out
+    assert "v2: 3 of 8 postings reach the review queue" in out

@@ -1,0 +1,65 @@
+{
+  "match:demo-6": {
+    "eligibility": "fail",
+    "eligibility_reasons": ["The posting asks for 2028 graduates and the candidate graduates in 2029."],
+    "eligibility_evidence_excerpt": "Candidates must be graduating in 2028",
+    "eligibility_conflict_type": "graduation_year",
+    "skills_score": 26, "project_score": 17, "domain_score": 13,
+    "seniority_score": 13, "preference_score": 17,
+    "evidence": [
+      {"source_id": "pathpilot", "section": "projects",
+       "supporting_text": "LLM-powered course planner with structured outputs and fallbacks."}
+    ],
+    "gaps": ["No evaluation tooling built for a team before."],
+    "uncertainties": ["Whether the 2028 graduation year is a hard requirement."],
+    "confidence": 0.8
+  },
+  "brief:demo-6": {
+    "why_it_fits": "The role is LLM evaluation tooling in Python and FastAPI, which is the stack PathPilot was built on.",
+    "cited_evidence": [
+      {"source_id": "pathpilot", "section": "projects",
+       "supporting_text": "LLM-powered course planner with structured outputs and fallbacks."}
+    ],
+    "main_gaps": ["No evaluation tooling built for a team before."],
+    "resume_bullets_to_emphasize": [
+      "Built PathPilot, an LLM course planner with structured outputs and deterministic fallbacks."
+    ],
+    "talking_points": [
+      {"theme": "why_this_role", "point": "Evaluation tools are the part of PathPilot I would most like to do properly.", "evidence_source_id": "pathpilot", "generic": true},
+      {"theme": "relevant_project", "point": "PathPilot: structured outputs plus a fallback path for when the reply did not parse.", "evidence_source_id": "pathpilot", "generic": true},
+      {"theme": "main_strength", "point": "Comfortable with Python and FastAPI from start to finish.", "evidence_source_id": "pathpilot", "generic": true},
+      {"theme": "gap_to_address", "point": "I would ask the recruiter whether a 2029 graduate can still apply.", "evidence_source_id": "pathpilot", "generic": true}
+    ],
+    "outreach_paragraph": null
+  },
+  "match:demo-7": {
+    "eligibility": "fail",
+    "eligibility_reasons": ["The role is onsite in Austin and the candidate can only work in New York, Hoboken or remotely."],
+    "eligibility_evidence_excerpt": "This role is onsite in Austin, TX five days a week",
+    "eligibility_conflict_type": "location",
+    "skills_score": 22, "project_score": 14, "domain_score": 10,
+    "seniority_score": 13, "preference_score": 4,
+    "evidence": [
+      {"source_id": "duckswap", "section": "projects",
+       "supporting_text": "Campus marketplace web app with auth and image uploads."}
+    ],
+    "gaps": ["No data platform experience."],
+    "uncertainties": [],
+    "confidence": 0.9
+  },
+  "match:demo-8": {
+    "eligibility": "fail",
+    "eligibility_reasons": ["The posting requires several years of professional experience."],
+    "eligibility_evidence_excerpt": "Applicants must have at least 3 years of professional data engineering experience",
+    "eligibility_conflict_type": "other",
+    "skills_score": 24, "project_score": 15, "domain_score": 11,
+    "seniority_score": 6, "preference_score": 16,
+    "evidence": [
+      {"source_id": "invoice_tool", "section": "projects",
+       "supporting_text": "Batch OCR pipeline turning scanned invoices into spreadsheets."}
+    ],
+    "gaps": ["No production data pipeline experience."],
+    "uncertainties": [],
+    "confidence": 0.7
+  }
+}

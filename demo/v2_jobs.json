@@ -1,0 +1,35 @@
+[
+  {
+    "source": "greenhouse",
+    "external_id": "demo-6",
+    "company_id": "examplecorp",
+    "title": "Machine Learning Intern",
+    "location": "Remote",
+    "url": "https://example.invalid/jobs/demo-6",
+    "canonical_url": "https://example.invalid/jobs/demo-6",
+    "description_text": "SYNTHETIC DEMO POSTING. ExampleCorp is hiring a Machine Learning Intern to build LLM evaluation tools in Python and FastAPI. Candidates must be graduating in 2028. Pay: $35 per hour. Remote friendly.",
+    "posted_at": "2026-11-10T00:00:00Z"
+  },
+  {
+    "source": "lever",
+    "external_id": "demo-7",
+    "company_id": "samplestartup",
+    "title": "Software Engineering Intern",
+    "location": "Austin, TX",
+    "url": "https://example.invalid/jobs/demo-7",
+    "canonical_url": "https://example.invalid/jobs/demo-7",
+    "description_text": "SYNTHETIC DEMO POSTING. SampleStartup is hiring a software engineering intern for the data platform team. This role is onsite in Austin, TX five days a week. Pay: $30 per hour.",
+    "posted_at": "2026-11-11T00:00:00Z"
+  },
+  {
+    "source": "greenhouse",
+    "external_id": "demo-8",
+    "company_id": "examplecorp",
+    "title": "Data Engineering Intern",
+    "location": "New York, NY",
+    "url": "https://example.invalid/jobs/demo-8",
+    "canonical_url": "https://example.invalid/jobs/demo-8",
+    "description_text": "SYNTHETIC DEMO POSTING. ExampleCorp is hiring a data engineering intern to build Python and SQL pipelines. Pay: $33 per hour. Hybrid in New York, NY.",
+    "posted_at": "2026-11-12T00:00:00Z"
+  }
+]

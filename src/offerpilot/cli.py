@@ -189,6 +189,12 @@ def main(argv=None):
                    help="candidate profile YAML (default: %(default)s)")
     p.add_argument("--limit", type=int, default=None,
                    help="process at most N jobs (collect, match)")
+    p.add_argument("--pipeline", choices=["v1", "v2"], default="v1",
+                   help="demo only: which pipeline version to run on the "
+                        "synthetic postings (default: %(default)s)")
+    p.add_argument("--compare", action="store_true",
+                   help="demo only: run v1 and v2 on the same synthetic "
+                        "postings, print both outcomes and exit")
     args = p.parse_args(argv)
 
     # Intercepted before everything below, because the whole promise of demo
@@ -196,8 +202,11 @@ def main(argv=None):
     # profile.yaml, no API key, and no database at `--db`. It brings its own
     # synthetic profile and seeds a temp database of its own.
     if args.command == "demo":
-        from offerpilot.demo import run_demo
-        run_demo(host="127.0.0.1", port=8000)
+        from offerpilot.demo import compare_demo, run_demo
+        if args.compare:
+            compare_demo()
+            return
+        run_demo(host="127.0.0.1", port=8000, pipeline_version=args.pipeline)
         return
 
     # Read config first: a missing config must fail before we create a DB.

@@ -664,6 +664,30 @@ student-level postings before the model read a word of them, most often on
 location; whether the 912 are good jobs, and what the model and the gate do
 with them, is what the labeled comparison above is for.
 
+### v1 and v2 side by side (no API key)
+
+```
+python -m offerpilot demo --compare
+python -m offerpilot demo --pipeline v2
+```
+
+The first command seeds two throwaway databases from the same eight synthetic
+postings (the five above plus the three in `demo/v2_jobs.json`) and the same
+recorded model answers, runs v1 on one and v2 on the other, and prints where
+each posting ended and why. Four of the eight end differently:
+
+| Posting | v1 | v2 |
+|---|---|---|
+| demo-6, asks for 2028 graduates | `filtered_out` by `graduation_window` | `pending_review`, shown with the warning |
+| demo-7, onsite in Austin | `filtered_out` by `location` | `eligibility_failed` on a quote the check found in the posting |
+| demo-8, recorded answer fails it on a sentence the posting does not contain | `eligibility_failed` | `permanent_error`, refused by the quote check and left re-runnable |
+| demo-3, senior role | `eligibility_failed` | `scored_low` (23): an untyped fail no longer removes a job, the score does |
+
+The second command serves the review panel on the v2 database, where demo-6
+appears with its warning. The model answers are recordings written for the
+demo, the same as in `python -m offerpilot demo`, so this shows what the
+pipeline code does with an answer, not what a live model would say.
+
 ## What is not built
 
 - No retrieval. No embeddings, no vector store, no Chroma or
@@ -737,7 +761,7 @@ python -m ruff check .
 python -m pytest -q
 ```
 
-380 tests, all passing, and CI runs them on every push. `ruff check .` runs as
+384 tests, all passing, and CI runs them on every push. `ruff check .` runs as
 its own CI step, on pyflakes rules only — unused imports, unused locals,
 undefined names. `[tool.ruff.lint]` in `pyproject.toml` says why the stylistic
 and unused-argument rules are off. They need no network and
