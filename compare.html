@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OfferPilot demo: v1 vs v2</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <h1>OfferPilot</h1>
+  <nav><a href="./">Review queue</a> · <a href="compare.html">v1 vs v2</a> · <a href="https://github.com/adleraaa/offerpilot/tree/prv201-v2">Code</a></nav>
+</header>
+<div class="page">
+<h2>The same 8 postings through both versions</h2>
+<p class="muted">Output of <code>python -m offerpilot demo --compare</code>. Rows marked -&gt; end differently in the two versions.</p>
+<pre class="compare">Same 8 synthetic postings, same recorded model answers, two pipeline versions.
+
+   demo-1  AI Engineering Intern
+     v1: pending_review      score 89
+     v2: pending_review      score 89
+   demo-2  Data Entry Assistant
+     v1: filtered_out        prefilter rule pay_floor: &quot;$13 - $15 per hour&quot;
+     v2: filtered_out        prefilter rule pay_floor: &quot;$13 - $15 per hour&quot;
+-&gt; demo-3  Senior Platform Engineer
+     v1: eligibility_failed  eligibility conflict: &quot;own our Kubernetes platform end to end and mentor the team&quot;
+     v2: scored_low          score 23 is under 60
+   demo-4  Software Engineer, Internal Tools
+     v1: pending_review      score 77, eligibility unknown
+     v2: pending_review      score 77, eligibility unknown
+   demo-5  Backend Intern
+     v1: filtered_out        prefilter rule excluded_company: &quot;excludedcorp&quot;
+     v2: filtered_out        prefilter rule excluded_company: &quot;excludedcorp&quot;
+-&gt; demo-6  Machine Learning Intern
+     v1: filtered_out        prefilter rule graduation_window: &quot;Candidates must be graduating in 2028&quot;
+     v2: pending_review      score 86, shown with a warning: graduation_window
+-&gt; demo-7  Software Engineering Intern
+     v1: filtered_out        prefilter rule location: &quot;Austin, TX&quot;
+     v2: eligibility_failed  location conflict: &quot;This role is onsite in Austin, TX five days a week&quot;
+-&gt; demo-8  Data Engineering Intern
+     v1: eligibility_failed  eligibility conflict: &quot;Applicants must have at least 3 years of professional data engineering experience&quot;
+     v2: permanent_error     quote check: the quoted sentence is not in the posting
+
+v1: 2 of 8 postings reach the review queue
+
+v2: 3 of 8 postings reach the review queue</pre>
+</div>

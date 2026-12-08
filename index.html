@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OfferPilot demo: review queue</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <h1>OfferPilot</h1>
+  <nav><a href="./">Review queue</a> · <a href="compare.html">v1 vs v2</a> · <a href="https://github.com/adleraaa/offerpilot/tree/prv201-v2">Code</a></nav>
+</header>
+<p class="demo-note muted">Demo of pipeline v2 on synthetic postings with recorded model answers. Tap a job to see its score and warnings. Your choices stay in this tab; reload to start over. PRV 201-B, Team 7.</p>
+<main>
+  <aside id="queue"><h2>Pending review (<span id="count">0</span>)</h2>
+    <ul id="queue-list"></ul></aside>
+  <section id="detail">
+    <p class="empty">Select a job from the queue.</p>
+  </section>
+</main>
+<p id="status" class="muted"></p>
+<script src="data.js"></script>
+<script src="demo-api.js"></script>
+<script src="panel.js"></script>
