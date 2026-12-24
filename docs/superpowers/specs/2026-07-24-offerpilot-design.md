@@ -291,20 +291,3 @@ groundedness checks; demo mode; README + demo GIF.
 **Later (cuttable)**: Ashby; LangGraph research-tool branch;
 Playwright careers tool; HN collector; retrieval-method comparison eval;
 automatic KB ingestion from GitHub.
-
-> **These are *target* phrasings for the finished system, not claims about the
-> current build.** Nothing below describes what is shipped today. See the build
-> status note at the top of this file, and `README.md` for what the code does.
-
-## Resume phrasing targets (honest, staged)
-
-**After core MVP** (no research tools yet — do not mention tool calls):
-“Built OfferPilot, a human-in-the-loop job-matching agent using LangGraph
-and DeepSeek, with deterministic eligibility filtering, structured
-candidate evidence, Pydantic-validated rubric scoring, resumable SQLite
-state, and an approval-gated review panel. Evaluated fit classification,
-ranking quality, and evidence grounding on a blind-labeled benchmark.”
-
-**After the research-tool extension ships**, upgrade to:
-“…a bounded research→match→draft workflow with conditional,
-program-validated tool calls (ATS APIs, Playwright)…”

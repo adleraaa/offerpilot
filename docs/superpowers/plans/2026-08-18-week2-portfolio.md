@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Close the defects a completion audit found in Week 1 (Tasks A–C), then turn the vertical slice into the portfolio artifact the spec describes: an application-brief node, a real LangGraph `StateGraph`, an approval-gated FastAPI review panel, a blind labeling view, a reproducible eval harness with groundedness heuristics, a key-free demo mode, and a README — so that every phrase in the spec's "Resume phrasing targets" is backed by shipped code.
+**Goal:** Close the defects a completion audit found in Week 1 (Tasks A–C), then turn the vertical slice into the portfolio artifact the spec describes: an application-brief node, a real LangGraph `StateGraph`, an approval-gated FastAPI review panel, a blind labeling view, a reproducible eval harness with groundedness heuristics, a key-free demo mode, and a README.
 
 **Architecture:** Week 1's plain-Python `run_match_for_version` is re-expressed as a compiled LangGraph `StateGraph` (`match → gate → brief → persist`) with identical external behaviour, so the existing 56 tests keep passing while the "LangGraph orchestration" claim becomes true. A FastAPI app in `src/offerpilot/panel/` serves two static pages against the same SQLite DB (WAL, short transactions): the review panel (shows model output; writes `label_source='review_feedback'`) and the blind labeling view (hides all model output; writes `label_source='blind_eval'`). `src/offerpilot/evaluate.py` reads only `blind_eval` labels and computes the spec's fixed decision formula end-to-end over `job_versions.status`. Demo mode swaps `LLMClient` for a `MockLLM` returning pre-recorded structured outputs, so the whole product runs with no API key.
 
@@ -4817,7 +4817,6 @@ git commit -m "docs: record the real-LLM smoke run"
 | §Error taxonomy | *repeated* bad source_id → permanent | Task 3 (repair turn) |
 | §Demo mode | temp DB, fixtures, mock LLM, no key | Task 9 |
 | §Testing | end-to-end smoke, 3 real jobs | Task 11 |
-| §Resume phrasing | every phrase backed by code | Tasks 4-8 collectively |
 
 **Deliberately still out of scope** (spec §Later, cuttable): Ashby collector,
 LangGraph research-tool branch, Playwright careers tool, HN collector,
